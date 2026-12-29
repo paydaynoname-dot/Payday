@@ -1,0 +1,29 @@
+name: Nightfall iOS
+on:
+  push:
+    branches: [main]
+    paths: ['Web/**', 'iOS/**', 'build.sh', 'tests/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate the game
+        run: |
+          for file in Web/*.js; do node --check "$file"; done
+          node tests/mission.js
+      - name: Build iPhone app with Xcode
+        run: bash build.sh
+      - name: Upload unsigned IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: Nightfall-iOS
+          path: out/Nightfall.ipa
+          if-no-files-found: error
+          retention-days: 14
