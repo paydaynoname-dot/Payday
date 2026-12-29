@@ -1,0 +1,45 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Nightfall · Меридиан</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<canvas id="game"></canvas><div id="veil"></div>
+<svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="logo" viewBox="0 0 40 40"><path d="M20 1 38 19 20 38 2 19Z M7 24 20 10 33 24 M12 29 20 20 28 29" stroke-width="2.6"/></symbol>
+<symbol id="i-mask" viewBox="0 0 32 32"><path d="M4 12Q4 2 16 2T28 12Q27 24 18 30H14Q5 24 4 12Z M8 11 14 14 9 15Z M24 11 18 14 23 15Z M13 21l1 3m2-4v5m3-4-1 3"/></symbol>
+<symbol id="i-bag" viewBox="0 0 32 32"><path d="M3 13Q3 10 7 10H25Q29 10 29 14L31 24Q31 27 28 27H4Q1 27 1 24Z M10 10V7Q10 4 14 4H18Q22 4 22 7V10M10 10V27M22 10V27M12 16H20"/></symbol>
+<symbol id="i-cash" viewBox="0 0 32 32"><path d="M2 5H30V22H2ZM4 26H28M13 5V22M19 5V22M7 13H9M23 13H25"/></symbol>
+<symbol id="i-panel" viewBox="0 0 32 32"><path d="M2 16H8L12 6 18 27 22 16H30"/></symbol>
+<symbol id="i-exit" viewBox="0 0 32 32"><path d="M16 4H4V28H16M12 16H29L22 9M29 16 22 23"/></symbol>
+<symbol id="i-pause" viewBox="0 0 32 32"><path d="M11 7V25M21 7V25" stroke-width="4"/></symbol>
+<symbol id="arrow" viewBox="0 0 32 32"><path d="M4 16H28M18 6 28 16 18 26" stroke-width="2.6"/></symbol>
+</defs></svg>
+<section id="front">
+ <div class="brand"><svg><use href="#logo"/></svg> KEY GAME STUDIO</div>
+ <div class="stack">
+ <div id="eyebrow" class="cap">ОПЕРАЦИЯ &nbsp; 01 &nbsp; / &nbsp; МЕРИДИАН</div>
+ <h1 id="title">NIGHT<span>FALL</span></h1>
+ <div id="description">Забери деньги из хранилища и успей к выходу.</div>
+ <div class="modes" id="modes"><button class="on">Базовый</button><button>Риск</button><button>Эксперт</button></div>
+ <div id="stats"></div>
+ <div class="actions"><button class="primary" id="start"><span>Начать дело</span><svg><use href="#arrow"/></svg></button><button id="back" hidden>В меню</button></div>
+ </div>
+ <footer><button id="audio">Звук вкл.</button><button id="gfx">Графика высокая</button><button id="meter">FPS выкл.</button></footer>
+</section>
+<section id="hud" hidden>
+ <div id="mission"><small id="phase"></small><b id="goal"></b><div id="help"></div></div>
+ <div id="status"><div><strong id="balance"></strong><div id="bars"></div></div><button id="pause" aria-label="Пауза"><svg><use href="#i-pause"/></svg></button></div>
+ <div id="alarm" hidden></div>
+ <div id="dot"></div>
+ <div id="guide" hidden><i></i><span></span></div>
+ <div id="stick"><div></div></div>
+ <div id="actionWrap"><button id="action" aria-label="Действие"><svg><use id="icon" href="#i-mask"/></svg></button><strong id="verb"></strong></div>
+ <div id="dial" hidden><b>Поймай импульс</b><div id="rail"><div id="zone"></div><div id="cursor"></div></div><small id="dialtip"></small></div>
+ <div id="toast"></div>
+ <div id="dir" hidden><button id="turn"><svg><use href="#arrow"/></svg> Развернуться</button></div>
+</section>
+<small id="fps"></small>
+<div id="boot"><svg><use href="#logo"/></svg><span>МЕРИДИАН</span></div>
+<div id="rotate">Поверни телефон горизонтально</div>
+<script>window.onerror=function(m){document.querySelector('#boot').style.display='flex';document.querySelector('#boot span').textContent='Ошибка запуска · '+m}</script>
+<script src="three.min.js"></script><script src="engine.js"></script><script src="bank.js"></script><script src="gear.js"></script><script src="mission.js"></script><script src="play.js"></script>
+</body></html>
